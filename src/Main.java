@@ -3,9 +3,9 @@ import java.util.List;
 void main() {
     QueryInput input = new QueryInput();
     QueryToAPI api = new QueryToAPI();
-    ParseResult parser = new ParseResult();
+    ResponseParser parser = new ResponseParser();
     ResultOutput output = new ResultOutput();
-    OpenBrowser open = new OpenBrowser();
+    BrowserOpener open = new BrowserOpener();
 
     while (true) {
         String query = input.askQuery();
@@ -14,9 +14,15 @@ void main() {
             continue;
         }
 
-        List<SearchResult> results = parser.parse(apiJson);
-        if (results.isEmpty()) {
-            System.out.println("Ничего не найдено");
+        List<ResultSearching> results;
+        try {
+            results = parser.parse(apiJson);
+            if (results.isEmpty()) {
+                System.out.println("Ничего не найдено");
+                continue;
+            }
+        } catch (ResponseFormatException e) {
+            System.out.println("Не удалось разобрать ответ сервера: " + e.getMessage());
             continue;
         }
 

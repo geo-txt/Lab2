@@ -1,4 +1,4 @@
-public class SearchResult {
+public class ResultSearching {
     private int pageid;
     private String title;
 
@@ -10,7 +10,7 @@ public class SearchResult {
         return title;
     }
 
-    public SearchResult(int pageid, String title) {
+    public ResultSearching(int pageid, String title) {
         this.pageid = pageid;
         this.title = title;
     }

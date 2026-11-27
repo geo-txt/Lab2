@@ -2,7 +2,7 @@ import java.awt.Desktop;
 import java.io.IOException;
 import java.net.URI;
 
-public class OpenBrowser {
+public class BrowserOpener {
     private String searchURL = "https://ru.wikipedia.org/w/index.php?curid=";
 
     public void openByPageID(int id) {
